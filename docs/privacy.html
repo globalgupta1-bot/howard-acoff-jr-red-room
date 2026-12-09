@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15100e">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="How the Howard Acoff Jr. artist showcase handles embedded media and external links.">
+  <link rel="icon" href="./assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./assets/scroll-scenes.css">
+  <script src="./assets/scroll-scenes.js" defer></script>
+  <title>Privacy | Howard Acoff Jr</title>
+  <style>
+    .privacy-page {
+      min-block-size: 100svh;
+      margin: 0;
+      color: #f7e6d4;
+      background: #15100e;
+      background-image: radial-gradient(ellipse at 75% 0%, #321a15 0%, transparent 62%);
+      color-scheme: dark;
+    }
+    .privacy-shell { width: min(100% - 2.5rem, 54rem); margin-inline: auto; }
+    .privacy-header { padding-block: 1.5rem; border-bottom: 1px solid #574137; }
+    .privacy-header .privacy-shell { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; }
+    .privacy-home { display: inline-flex; align-items: center; gap: .9rem; color: inherit; text-decoration: none; }
+    .privacy-home .brand-mark { display: inline-grid; place-items: center; min-width: 2.6rem; min-height: 2.6rem; }
+    .privacy-page main { min-block-size: calc(100svh + 7rem); padding-block: clamp(4.5rem, 14svh, 10rem) clamp(5rem, 12svh, 9rem); display: flex; flex-direction: column; justify-content: space-between; }
+    .privacy-page h1 { margin: .2em 0 .3em; font: 800 clamp(6.1rem, 16vw, 13rem)/.74 var(--display); text-transform: uppercase; }
+    .privacy-intro { margin: 0 0 2.5rem; max-width: 40rem; font-size: 1.15rem; }
+    .privacy-section { padding-block: clamp(1.4rem, 4.4svh, 3rem); border-top: 1px solid #574137; }
+    .privacy-section h2 { margin: 0 0 .45rem; font-size: clamp(1.3rem, 3vw, 1.65rem); }
+    .privacy-section p { max-width: 42rem; margin: 0; color: #ddcbbd; line-height: 1.55; }
+    .privacy-back { color: #ffd0ad; text-decoration: underline; text-underline-offset: .25em; }
+    .privacy-back:focus-visible, .privacy-home:focus-visible { outline: 2px solid #ffd0ad; outline-offset: .3rem; }
+  </style>
+</head>
+<body class="privacy-page">
+  <div class="read-progress" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="privacy-header" data-reveal>
+    <div class="privacy-shell">
+      <a class="privacy-home" href="./index.html"><span class="brand-mark" aria-hidden="true">HA</span><span>Howard Acoff Jr</span></a>
+      <a class="privacy-back" href="./index.html">Back to the site</a>
+    </div>
+  </header>
+  <main id="main" class="privacy-shell" tabindex="-1">
+    <h1 data-type>Privacy</h1>
+    <p class="privacy-intro" data-reveal>When you choose a player or visit another platform, its privacy practices apply. The site host handles access and delivery.</p>
+    <section class="privacy-section" aria-labelledby="media-privacy">
+      <h2 data-reveal id="media-privacy">Music and video</h2>
+      <p data-reveal data-reveal-step="1">When you open an embedded player, your browser connects to the service that hosts it. That service may receive information such as your IP address and may use cookies or similar technologies under its own privacy practices.</p>
+    </section>
+    <section class="privacy-section" aria-labelledby="platform-privacy">
+      <h2 data-reveal id="platform-privacy">Links to other sites</h2>
+      <p data-reveal data-reveal-step="1">Spotify, Apple Music, YouTube, iHeart, Instagram and Facebook apply their own privacy practices when you follow a link to their platforms.</p>
+    </section>
+  </main>
+</body>
+</html>
