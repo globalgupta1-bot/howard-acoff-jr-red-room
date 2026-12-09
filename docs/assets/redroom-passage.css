@@ -1,0 +1,148 @@
+.redroom-passage {
+  --redroom-in: #191617;
+  --redroom-out: #e7d7c9;
+  position: relative;
+  height: clamp(5rem, 14vh, 10rem);
+  background: linear-gradient(var(--redroom-in), var(--redroom-out));
+}
+
+.redroom-passage__stage {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion .redroom-passage {
+    height: 142vh;
+    height: 142svh;
+  }
+
+  .motion .redroom-passage .redroom-passage__stage {
+    position: sticky;
+    inset-block-start: 0;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 52%, #5a1b1a 0%, #301718 25%, transparent 68%),
+      var(--redroom-in);
+  }
+
+  .redroom-passage__stage::before {
+    position: absolute;
+    inset: 0;
+    opacity: var(--redroom-rays, 0);
+    background: repeating-conic-gradient(
+      from 3deg at 50% 50%,
+      #ec917434 0deg .14deg,
+      transparent .14deg 12deg
+    );
+    mask-image: radial-gradient(ellipse, transparent 12%, #000 53%, transparent 88%);
+    content: "";
+  }
+
+  .redroom-passage__room {
+    position: absolute;
+    display: grid;
+    width: min(60vw, 44rem);
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    transform: scale(var(--redroom-photo-scale, .48));
+    opacity: var(--redroom-photo-opacity, 0);
+    background: #240f11;
+    box-shadow: 0 0 4rem #b43b2f42, 0 0 10rem #d3422926;
+  }
+
+  .redroom-passage__room img,
+  .redroom-passage__room::after {
+    grid-area: 1 / 1;
+  }
+
+  .redroom-passage__room img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 39%;
+  }
+
+  .redroom-passage__room::after {
+    z-index: 1;
+    background: radial-gradient(ellipse, transparent 24%, #240f11a3 74%, #240f11);
+    content: "";
+  }
+
+  .redroom-passage__gate {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    opacity: var(--redroom-gate-opacity, 0);
+    transform: scale(var(--redroom-gate-x, .02), var(--redroom-gate-y, .02));
+    clip-path: polygon(7% 0, 93% 0, 100% 8%, 100% 92%, 93% 100%, 7% 100%, 0 92%, 0 8%);
+    background: var(--redroom-out);
+  }
+
+  .redroom-passage__mark {
+    color: #281c1a;
+    font: 800 clamp(7rem, 22vw, 19rem)/.7 var(--display);
+    letter-spacing: -.026em;
+    transform: skewX(-8deg);
+  }
+
+  .redroom-passage__frames {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  .redroom-passage__frames i {
+    position: absolute;
+    width: min(82vw, 76rem);
+    height: min(75svh, 47rem);
+    transform: scale(var(--redroom-frame-scale, .12));
+    opacity: var(--redroom-frame-opacity, 0);
+    border: 1px solid #f0a18b;
+    box-shadow: 0 0 2.5rem #fb5a3145, inset 0 0 1.5rem #e8754632;
+  }
+
+  .redroom-passage__frames i::before,
+  .redroom-passage__frames i::after {
+    position: absolute;
+    width: 12%;
+    height: 14%;
+    border: solid #f0b3a0;
+    content: "";
+  }
+
+  .redroom-passage__frames i::before {
+    inset: -5px auto auto -5px;
+    border-width: 2px 0 0 2px;
+  }
+
+  .redroom-passage__frames i::after {
+    inset: auto -5px -5px auto;
+    border-width: 0 2px 2px 0;
+  }
+
+  @media (max-width: 640px) {
+    .motion .redroom-passage {
+      height: 136vh;
+      height: 136svh;
+    }
+
+    .redroom-passage__room {
+      width: 74vw;
+      aspect-ratio: 3 / 4;
+    }
+
+    .redroom-passage__frames i {
+      width: 84vw;
+      height: min(68svh, 39rem);
+    }
+  }
+}

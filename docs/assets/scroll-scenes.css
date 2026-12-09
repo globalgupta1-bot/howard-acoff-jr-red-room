@@ -1,0 +1,61 @@
+.motion [data-reveal] {
+  translate: 0 var(--scroll-y, 0px);
+  opacity: var(--scroll-opacity, 1);
+}
+
+.motion [data-reveal="art"] {
+  scale: var(--scroll-scale, 1);
+  transform-origin: center top;
+}
+
+.motion [data-reveal]:focus-within {
+  translate: none;
+  scale: none;
+  opacity: 1;
+}
+
+[data-type] .type-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.motion [data-type] .type-letter {
+  display: inline-block;
+  transform: translateY(calc(var(--type-push, 0px) * var(--lift, 1)))
+    skewY(calc(var(--type-shear, 0deg) * var(--lift, 1)));
+  opacity: var(--type-opacity, 1);
+}
+
+.motion [data-type]:focus-within .type-letter {
+  opacity: 1;
+  transform: none;
+}
+
+.motion [data-photo-drift] {
+  translate: 0 var(--photo-drift, 0%);
+}
+
+.motion .hero-copy,
+.motion .hero-bottom {
+  translate: 0 calc(var(--hero-copy-exit, 0) * -43px);
+  opacity: calc(1 - var(--hero-copy-exit, 0) * .55);
+}
+
+.motion .hero-copy:focus-within,
+.motion .hero-bottom:focus-within {
+  translate: none;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion [data-reveal],
+  .motion [data-type] .type-letter,
+    .motion [data-photo-drift],
+  .motion .hero-copy,
+  .motion .hero-bottom {
+    translate: none;
+    scale: none;
+    transform: none;
+    opacity: 1;
+  }
+}

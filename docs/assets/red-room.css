@@ -1,0 +1,460 @@
+/* The Red Room. Page-specific art direction over the shared site controls. */
+@font-face {
+  font-family: Sedgwick;
+  src: url("sedgwick-ave-display.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+.red-room-site {
+  --ink: #191617;
+  --paper: #f5eee8;
+  --copper: #ef8b53;
+  --edge: clamp(1.25rem, 4vw, 4rem);
+  --cream: #e7d7c9;
+  --night: #191617;
+  --player-lane: max(0px, calc(4.05rem - var(--edge)));
+}
+
+.red-room-site .shell { width: min(100% - 2 * var(--edge), 100rem); }
+.red-room-site .display { letter-spacing: .012em; }
+.red-room-site .grain::after { opacity: .18; }
+.red-room-site .stamp { min-height: 3rem; padding-inline: 1.1rem; }
+.red-room-site .masthead { grid-template-columns: 1fr auto 1fr; }
+.masthead-edition { opacity: .9; font-size: .77rem; text-shadow: 0 1px 10px #260605; }
+.red-room-site .brand-mark { font-size: 3.65rem; }
+.red-room-site .brand-mark::after { background: currentColor; }
+.red-room-site .hero { max-height: none; min-height: min(33rem, 100svh); }
+.red-room-site .hero-media img { object-position: 50% 24%; }
+.red-room-site .hero-shade {
+  background: linear-gradient(90deg, #2106089c, #21060824 35%, transparent 58%),
+    linear-gradient(180deg, #2106089c, transparent 31%, transparent 68%, #160809d9);
+}
+.red-room-site .hero-copy {
+  align-self: center;
+  padding-bottom: 0;
+}
+.red-room-site .hero h1 {
+  margin: .85rem 0 0;
+  font-size: clamp(6rem, 10.2vw, 12rem);
+  line-height: .72;
+  letter-spacing: .012em;
+}
+.red-room-site .hero-junior { color: #ffd0b4; }
+.red-room-site .hero-bottom { min-height: 4.45rem; border-color: #fff1e048; }
+.red-room-site .hero-scroll span {
+  width: 1px;
+  height: 1rem;
+  border-left: 1px solid currentColor;
+}
+.red-room-site .hero-scroll span::before,
+.red-room-site .hero-scroll span::after { display: none; }
+
+.release-feature {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: max(36rem, 97svh);
+  overflow: clip;
+  background: #160f10;
+  text-align: center;
+}
+.release-feature-image {
+  position: absolute;
+  inset: -6% 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 42%, #1e111236, #151011f0 79%),
+    linear-gradient(180deg, #160e10, #2c111142 30%, #170d11 99%),
+    url("howard-red.webp") center 36% / cover;
+  opacity: .7;
+}
+.motion .release-feature-image {
+  transform: translate3d(0, calc(9% * var(--intro-progress, 0)), 0) scale(1.06);
+  opacity: calc(.7 - .35 * var(--intro-progress, 0));
+}
+.release-feature-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  padding-block: clamp(3.25rem, 9svh, 7rem);
+}
+.release-feature-kicker { color: #ffd8c0; margin-bottom: clamp(.85rem, 2.5vw, 1.8rem); }
+.release-feature .display { --display-size: clamp(6.5rem, 22vw, 23rem); }
+.feature-player { width: min(78%, 25rem); margin-top: clamp(.8rem, 4.5vh, 3rem); }
+.feature-screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  isolation: isolate;
+  background: #352324;
+  border: 1px solid #f5eee875;
+  box-shadow: 0 1.2rem 3rem #0f080ac4;
+  text-decoration: none;
+}
+.feature-screen::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(#f5eee8,#f5eee8) 8px 12px / 9px 1px,
+    linear-gradient(#f5eee8,#f5eee8) 12px 8px / 1px 9px,
+    linear-gradient(#f5eee8,#f5eee8) calc(100% - 8px) 12px / 9px 1px,
+    linear-gradient(#f5eee8,#f5eee8) calc(100% - 12px) 8px / 1px 9px,
+    repeating-linear-gradient(90deg,#f5eee888 0 1px,transparent 1px 7px) 50% calc(100% - 6px) / calc(100% - 1rem) 4px;
+  background-repeat: no-repeat;
+}
+.feature-screen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter .3s, transform .65s var(--ease);
+  filter: brightness(.66);
+}
+.feature-screen:hover img,
+.feature-screen:focus-visible img { filter: brightness(.94); transform: scale(1.045); }
+.feature-screen-action {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .74rem .96rem;
+  background: #1a1313dc;
+  border: 1px solid #f5eee868;
+  font-size: .75rem;
+}
+.feature-screen-action i {
+  width: .55rem;
+  height: .7rem;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.feature-screen-time { position: absolute; text-shadow: 0 1px .5rem #000; right: .65rem; bottom: .85rem; font-size: .72rem; }
+
+.red-room-site .warm {
+  background:
+    radial-gradient(ellipse at 53% 7%, #fb9a52aa, transparent 32%),
+    linear-gradient(123deg, #c96939, #e28a52 39%, #d37a45 74%, #c36b43);
+}
+.red-room-site .vinyl-scene { --record-size: min(51vw, 61svh, 33rem); }
+.red-room-site .vinyl-pin { min-height: clamp(32rem, 94svh, 55rem); }
+.motion .red-room-site .vinyl-scene { min-height: calc(clamp(32rem, 94svh, 55rem) + min(112svh, 47rem)); }
+.red-room-site .vinyl-composition { width: min(91%, 66rem); overflow: visible; }
+.red-room-site .vinyl-sleeve {
+  width: calc(var(--record-size) * .91);
+  transform: translate(calc(-50% + var(--sleeve-shift, -46%)), calc(-50% + var(--sleeve-lift, 0%))) rotate(var(--sleeve-turn, -7deg));
+  opacity: var(--sleeve-opacity, 1);
+  background: #481616;
+}
+.red-room-site .vinyl-sleeve img { opacity: 1; object-position: center; }
+.red-room-site .vinyl-sleeve::after { display: none; }
+.red-room-site .vinyl-disc {
+  background:
+    repeating-radial-gradient(circle, #49221641 0 1px, transparent 1.2px 3.8px),
+    conic-gradient(from 18deg,#a63d1e,#faad61 12%,#dc6332 21%,#f99645 33%,#ffc27c 42%,#9f3b1b 65%,#ed9548 77%,#be592a 93%,#a63d1e);
+}
+.red-room-site .vinyl-top, .red-room-site .vinyl-bottom { border-color: #44221182; }
+.red-room-site .vinyl-bottom { padding-inline-end: var(--player-lane); }
+
+.red-room-site .tracks { position: relative; --display-size: clamp(6rem, 24vw, 26rem); isolation: isolate; }
+.red-room-site .tracks::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 15% -3% 0;
+  pointer-events: none;
+  background: url("howard-collage.webp") center 42% / cover;
+  opacity: .12;
+  mix-blend-mode: multiply;
+  mask-image: radial-gradient(ellipse at 37% 61%, black 5%, transparent 70%);
+}
+.red-room-site .tracks-grid {
+  grid-template-columns: minmax(0, 2.12fr) minmax(0, .98fr);
+  align-items: end;
+}
+.red-room-site .track-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  column-gap: clamp(.65rem, 2.3vw, 2.15rem);
+  border-top: 0;
+}
+.red-room-site .track {
+  grid-template-columns: 2.6rem minmax(0,1fr);
+  min-height: 5.35rem;
+  gap: .65rem;
+  padding-inline: .1rem;
+  border-color: #4b211668;
+}
+.red-room-site .track:hover { padding-inline: .1rem; }
+.red-room-site .track-number { display: none; }
+.red-room-site .track-play { grid-column: 1; grid-row: 1; }
+.red-room-site .track strong {
+  font: 400 clamp(1.15rem, 2.2vw, 2.1rem)/1.02 Sedgwick,var(--body);
+  overflow-wrap: anywhere;
+}
+.red-room-site .track small { font-size: .86rem; font-weight: 700; }
+.red-room-site .track-portrait {
+  max-width: 26rem;
+  border-color: #44231b5e;
+  padding: 0;
+  background: transparent;
+  box-shadow: 0 1.1rem 2.25rem #5f2d285e;
+}
+.red-room-site .track-portrait .photo-crop { aspect-ratio: .85; }
+
+.red-room-site .extras { --display-size: clamp(6.25rem, 25vw, 26rem); }
+.red-room-site .extras .extra { border-bottom: 1px solid #48221470; }
+.red-room-site .extras .extra img { aspect-ratio: 1; border-color: #45261950; }
+.red-room-site .extras .extra:first-child img,
+.red-room-site .extras .extra:nth-child(2) img { object-fit: contain; background: #3b211c; }
+.red-room-site .extras .extra div { padding-bottom: 1.3rem; }
+.red-room-site .listen { padding-bottom: clamp(5rem, 10vw, 9rem); }
+.red-room-site .platforms { border: 0; gap: clamp(.1rem, 1.4vw, 1.4rem); width: min(100%, 78rem); }
+.red-room-site .platforms li { border: 0; }
+.red-room-site .platforms a {
+  font-size: clamp(1.05rem, 2.75vw, 2.65rem);
+  letter-spacing: -.03em;
+  gap: .38em;
+  transition: opacity .26s, transform .33s var(--ease);
+}
+.red-room-site .platforms a:hover {
+  background: transparent;
+  color: var(--ink);
+  transform: scale(1.06);
+}
+.red-room-site .platforms:has(a:hover) a:not(:hover) { opacity: .79; }
+.red-room-site .platforms a:focus-visible { outline-offset: -3px; }
+
+.red-room-site .dark {
+  background: radial-gradient(ellipse at center 25%, #28232499, transparent 70%),
+    radial-gradient(#e9d8cb19 1px, transparent 1px) 0 0 / 9px 9px,
+    var(--night);
+}
+.red-room-site .tape { background: #171416; border-color: #ffe1d250; color: #f0e3db; }
+.red-room-site .tape .tape-inner { margin-left: -9vw; }
+.red-room-site .tape .tape-inner span { font-size: clamp(3.7rem, 10vw, 10rem); }
+.red-room-site .tape .tape-pair { border-top: 1px solid #e9d8cb50; color: #df9b76; }
+.red-room-site .live { padding-block: clamp(4.7rem, 13vw, 12rem); }
+.red-room-site .release-deck { --cover: min(26vw, 21rem); }
+.red-room-site .release a { border-color: #f5eee87b; }
+.red-room-site .deck-meta { padding-inline-end: var(--player-lane); }
+.red-room-site .record-wheel { touch-action: none; }
+.red-room-site .release a::before { display: none; }
+.red-room-site .release-deck.is-enhanced .release {
+  transform: translateX(calc(-50% + var(--shift) * var(--cover) * .54))
+    translateY(calc(var(--distance) * var(--cover) * .16))
+    rotate(calc(var(--shift) * 9deg))
+    rotateY(calc(var(--shift) * -15deg))
+    scale(calc(1 - var(--distance) * .105));
+}
+
+.red-room-site .watch { padding-top: clamp(6rem, 10vw, 10rem); }
+.red-room-site .watch .display { --display-size: clamp(6.25rem, 24vw, 24rem); }
+.red-room-site .watch-grid { column-gap: clamp(1.2rem, 6vw, 7rem); row-gap: clamp(2rem, 6vw, 6rem); grid-template-columns: 1fr 1fr; }
+.red-room-site .watch-card { display: grid; grid-template-columns: 1.55fr .76fr; gap: clamp(.6rem, 1.45vw, 1.4rem); align-items: start; }
+.red-room-site .watch-card:nth-child(2n) { margin-top: clamp(0rem, 5.4vw, 5.3rem); }
+.red-room-site .watch-media { aspect-ratio: 16 / 11; }
+.red-room-site .watch-card img { object-position: center; }
+.red-room-site .watch-info { padding-top: .25rem; overflow-wrap: anywhere; }
+.red-room-site .watch-info strong { font-size: clamp(1.15rem, 2vw, 1.95rem); }
+.red-room-site .watch-info small { font-size: .76rem; letter-spacing: .082em; }
+.watch-outbound { text-align: center; margin-top: 3rem; }
+.red-room-site .watch-channel { margin-top: 0; }
+
+.red-room-site .about { background: var(--cream); }
+.red-room-site .about-story { padding-block: clamp(3.2rem, 9vw, 8.5rem); }
+.red-room-site .about-copy p { margin-bottom: 1.35rem; }
+.about-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.red-room-site .about-actions .stamp { margin-top: 0; }
+
+.red-room-site .footer {
+  background: radial-gradient(ellipse at center 74%, #4d251e75, transparent 53%), var(--night);
+}
+.red-room-site .footer-tape { background: var(--night); color: #f3ddcd; }
+.red-room-site .footer-lead { padding-block: clamp(2.75rem, 6vw, 6rem) clamp(1rem, 3vw, 3rem); }
+.red-room-site .footer-directory {
+  align-items: center;
+  grid-template-columns: 1fr minmax(0, 1.6fr) 1fr;
+  padding-top: 0;
+  border-top: 0;
+}
+.red-room-site .footer-nav,
+.red-room-site .footer-nav:last-child { justify-items: center; text-align: center; }
+.red-room-site .footer-nav a { text-transform: uppercase; font-size: .875rem; letter-spacing: .075em; font-weight: 700; }
+.red-room-site .footer-mark {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font: 800 clamp(8rem, 30vw, 28rem)/.72 var(--display);
+  letter-spacing: -.017em;
+  color: #f5eee8;
+}
+.red-room-site .footer-mark span {
+  display: inline-block;
+  padding: .08em .04em .02em 0;
+}
+@supports (background-clip: text) {
+  .red-room-site .footer-mark span {
+    background: #bd533b url("howard-chair.webp") 50% 36% / cover;
+    background-clip: text;
+    color: transparent;
+  }
+}
+.red-room-site .footer-bottom { padding-inline-end: var(--player-lane); }
+.red-room-site .player-shortcut {
+  right: .65rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+}
+.red-room-site .player-shortcut:focus-visible { outline-offset: 3px; }
+
+@media (max-width: 950px) {
+  .red-room-site .tracks-grid { grid-template-columns: minmax(0,1.85fr) minmax(0,1fr); }
+  .red-room-site .track { min-height: 4.65rem; gap: .5rem; }
+  .red-room-site .watch-card { grid-template-columns: 1fr; gap: .6rem; }
+}
+@media (max-width: 700px) {
+  .red-room-site .tracks-grid { grid-template-columns: 1fr; }
+  .red-room-site .track-portrait { justify-self: end; width: min(62%, 22rem); }
+  .red-room-site .track-portrait .photo-crop { aspect-ratio: 1.24; }
+  .red-room-site .track strong { font-size: clamp(1.37rem, 3.5vw, 1.82rem); }
+  .red-room-site .release-deck { --cover: min(43vw, 15rem); }
+  .red-room-site .footer-directory { grid-template-columns: 1fr minmax(0, 1.2fr) 1fr; }
+}
+@media (orientation: portrait) {
+  .red-room-site .hero-media img { object-position: 76% 26%; }
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  .red-room-site .masthead { grid-template-columns: 1fr auto 1fr; }
+  .red-room-site .hero { min-height: min(33rem, 100svh); }
+  .red-room-site .hero-media img { object-position: 98% 26%; }
+  .red-room-site .hero-copy { align-self: end; padding-bottom: 5.65rem; }
+  .red-room-site .hero-shade {
+    background: linear-gradient(180deg,#210708a3 0%, transparent 19%, transparent 43%, #230b0c6b 68%, #180b0cf2 100%);
+  }
+  .red-room-site .hero h1 { font-size: clamp(5.5rem, 23vw, 8rem); }
+  .red-room-site .hero-bottom { min-height: 3.6rem; }
+  .red-room-site .hero-intro { font-size: .77rem; }
+  .masthead-edition { font-size: .64rem; text-align: center; letter-spacing: .11em; }
+  .release-feature { min-height: 80svh; }
+  .release-feature .display { --display-size: clamp(4.5rem, 21vw, 9rem); }
+  .feature-player { width: min(88%, 25rem); }
+  .red-room-site .vinyl-scene { --record-size: min(64vw, 26rem); }
+  .red-room-site .vinyl-pin { min-height: clamp(26rem, 79svh, 41rem); }
+  .motion .red-room-site .vinyl-scene { min-height: calc(clamp(26rem, 79svh, 41rem) + min(70svh, 31rem)); }
+  .red-room-site .vinyl-sleeve {
+    transform: translate(calc(-50% + var(--sleeve-shift,-46%) * .76), calc(-50% + var(--sleeve-lift,0%))) rotate(var(--sleeve-turn,-7deg));
+  }
+  .red-room-site .track-list { display: block; }
+  .red-room-site .platforms a { font-size: clamp(1.14rem, 4.4vw, 1.55rem); }
+  .red-room-site .track-portrait { width: min(100%, 26rem); justify-self: center; }
+  .red-room-site .watch-grid { grid-template-columns: 1fr; gap: 1.7rem; }
+  .red-room-site .watch-media { aspect-ratio: 16 / 9; }
+  .red-room-site .watch-card:nth-child(2n) { margin-top: 0; }
+  .red-room-site .watch-info strong { font-size: 1.35rem; }
+  .red-room-site .watch .display { --display-size: clamp(6rem, 23vw, 12rem); }
+  .red-room-site .player-shortcut { position: fixed; top: auto; right: .62rem; bottom: calc(.62rem + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 380px) {
+  .red-room-site .masthead-edition { display: none; }
+  .red-room-site .masthead { grid-template-columns: 1fr 1fr; }
+  .red-room-site .footer-nav a { font-size: .72rem; }
+  .red-room-site .footer-mark { font-size: clamp(5.5rem, 27vw, 6.5rem); }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .red-room-site .hero h1 { font-size: clamp(4.75rem, 10vw, 7rem); }
+  .red-room-site .hero { min-height: 22rem; }
+  .red-room-site .vinyl-scene { --record-size: min(40vw, 56svh); }
+  .red-room-site .vinyl-pin { min-height: 100svh; }
+  .motion .red-room-site .vinyl-scene { min-height: 180svh; }
+}
+
+
+/* Final chapter */
+.sound-portal { padding-block: clamp(.8rem, 3vw, 3rem); }
+.sound-portal__entry {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(33rem, 79svh, 55rem);
+  overflow: clip;
+  background: #251516;
+  color: var(--paper);
+  text-decoration: none;
+}
+.sound-portal__image {
+  position: absolute;
+  inset: -4% 0;
+  width: 100%;
+  height: 108%;
+  object-fit: cover;
+  object-position: center 29%;
+  filter: saturate(.72);
+  transition: scale .75s var(--ease), filter .75s var(--ease);
+}
+.sound-portal__entry::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #130d13f5 0%, #1c1012b5 30%, #1c101208 74%),
+    linear-gradient(0deg, #140e13d9 0%, transparent 48%, #14101530 100%);
+}
+.sound-portal__frame {
+  position: absolute;
+  z-index: 2;
+  inset: clamp(.65rem, 1.8vw, 1.6rem);
+  pointer-events: none;
+  border: 1px solid #f5eee869;
+  box-shadow: 0 0 0 .55rem #2e17183b;
+  transition: border-color .3s;
+}
+.sound-portal__copy {
+  position: relative;
+  z-index: 3;
+  padding-block: 3.8rem;
+  display: grid;
+  justify-items: start;
+  gap: clamp(.95rem, 2vw, 1.75rem);
+}
+.sound-portal .display {
+  --display-size: clamp(6.5rem, 16vw, 17rem);
+  text-align: left;
+  line-height: .75;
+  text-shadow: 0 .05em .27em #15090ccd;
+}
+.sound-portal__copy p {
+  max-width: 26ch;
+  font-size: clamp(1.06rem, 1.85vw, 1.45rem);
+  text-shadow: 0 1px 10px #14090b;
+}
+.sound-portal__entry:is(:hover, :focus-visible) .sound-portal__image {
+  scale: 1.115;
+  filter: saturate(.98);
+}
+.sound-portal__entry:is(:hover, :focus-visible) .sound-portal__frame { border-color: #f5eee8b9; }
+.sound-portal__entry:focus-visible { outline: 2px solid var(--paper); outline-offset: -9px; }
+
+@media (max-width: 650px) {
+  .sound-portal__entry { align-items: end; min-height: max(29rem, 73svh); }
+  .sound-portal__image { object-position: 54% 29%; }
+  .sound-portal__entry::before {
+    background: linear-gradient(0deg,#150c12fa 0%, #1c1012b5 34%, #1c101204 76%),
+      linear-gradient(90deg, #150c1233, transparent);
+  }
+  .sound-portal__copy { padding-block: 2.85rem; }
+  .sound-portal .display { --display-size: clamp(4.9rem, 20vw, 8.6rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sound-portal__entry:is(:hover, :focus-visible) .sound-portal__image { scale: 1; }
+}
